@@ -42,7 +42,9 @@ done
 runtime_epoch=$root/var/lib/arlinux/runtime-epoch-1
 if [ ! -f "$runtime_epoch" ]; then
     echo 'ARLINUX:Updating the base runtime...'
-    pacman -Syy --needed --noconfirm glibc coreutils bash pacman
+    # Upgrade the seed as a unit so dependencies that share a library ABI
+    # move together before we restart the chroot with the new glibc.
+    pacman -Syyu --needed --noconfirm glibc coreutils bash pacman
     mkdir -p "$(dirname "$runtime_epoch")"
     : > "$runtime_epoch"
     exit 75
